@@ -1,43 +1,56 @@
-import { useState } from "react";
-import { db } from "../Firebase"; // your Firebase config file
-import { collection, addDoc, serverTimestamp } from "firebase/firestore";
+import React, { useState } from "react";
+import { db, collection, addDoc } from "../Firebase";
 
-export default function WaitlistForm() {
+function WaitlistForm() {
   const [email, setEmail] = useState("");
+  const [name, setName] = useState("");
   const [status, setStatus] = useState("");
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     try {
       await addDoc(collection(db, "waitlist"), {
         email,
-        createdAt: serverTimestamp(),
+        name,
+        createdAt: new Date(),
       });
       setStatus("✅ You’re on the waitlist! Check your email.");
       setEmail("");
+      setName("");
     } catch (error) {
-      console.error(error);
-      setStatus("❌ Something went wrong, try again.");
+      console.error("Error adding to waitlist:", error);
+      setStatus("❌ Something went wrong. Please try again.");
     }
+    
   };
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col space-y-3">
+    <form onSubmit={handleSubmit} className="p-4 max-w-md mx-auto">
+      <input
+        type="text"
+        placeholder="Your name"
+        value={name}
+        onChange={(e) => setName(e.target.value)}
+        className="border p-2 w-full mb-2"
+        required
+      />
       <input
         type="email"
-        required
-        placeholder="Enter your email"
+        placeholder="Your email"
         value={email}
         onChange={(e) => setEmail(e.target.value)}
-        className="border rounded p-2"
+        className="border p-2 w-full mb-2"
+        required
       />
       <button
         type="submit"
-        className="bg-[#8F3F90] text-white rounded p-2"
+        className="bg-[#8F3F90] text-white p-2 w-full rounded"
       >
         Join Waitlist
       </button>
-      {status && <p>{status}</p>}
+      {status && <p className="mt-2">{status}</p>}
     </form>
   );
 }
+
+export default WaitlistForm;
