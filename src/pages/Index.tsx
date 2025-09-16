@@ -29,58 +29,65 @@ const Index = () => {
       
       
       {/* Swap Interface Section */}
-      <section id="exchange" className="py-16  overflow-hidden items-center ">
+      <section
+        id="exchange"
+        className="py-16 overflow-hidden items-center  
+        rounded-b-[2rem] 
+        relative"
+        style={{
+          WebkitBackdropFilter: "blur(12px)",
+          backdropFilter: "blur(16px)",
+        }}
+      >
+       
+        <div className="relative z-10"></div>
         <div className="container mx-auto px-4 sm:px-6">
-          <div className="flex flex-col  items-center justify-between gap-12">
-            <div className="w-full lg:w-1/2 order-2 lg:order-1 animate-slide-up">
-              <div className="max-w-2xl">
-                <h2 className="text-3xl sm:text-4xl font-bold mb-6 leading-tight">
-                 Unlock The Power of
-                    Fast and
-               <span className="text-[#6B1B9C]"> Secure</span> Crypto Conversion
-                </h2>
-                <p className="text-lg text-gray-600 mb-8 text-center">
-                  Exchange cryptocurrencies for local currencies with just a few clicks. with unbeatable rates, lightning speed, and zero stress.
-                </p>
-                
-                <div className="mb-8">
-                  <div className="flex flex-wrap gap-3 mb-4">
-                    <span className="text-sm font-medium text-gray-700">Supported cryptocurrencies:</span>
-                    {supportedCryptos.map(crypto => (
-                      <span 
-                        key={crypto.id}
-                        className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-medium text-white ${crypto.color}`}
-                      >
-                        {crypto.name}
-                      </span>
-                    ))}
-                  </div>
-                  
-                  <div className="bg-white/50 backdrop-blur-sm rounded-lg p-4 border border-gray-200/50 shadow-sm">
-                    <div className="flex items-start space-x-3">
-                      <RefreshCw size={20} className="text-[#F56BF7] mt-0.5 flex-shrink-0" />
-                      <div>
-                        <h4 className="font-medium text-gray-900 mb-1">Real-time rates</h4>
-                        <p className="text-sm text-gray-600">
-                          Our exchange rates are updated every minute to ensure you always get the current market value.
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                
-                <div className="flex flex-wrap gap-4 items-center">
-                  
-                  
-                  <div className="inline-flex items-center px-4 py-2 rounded-lg bg-white/70 backdrop-blur-md border border-gray-200/50 shadow-sm">
-                    <Lock size={16} className="text-[#F56BF7] mr-2" />
-                    <span className="text-sm font-medium text-gray-700">Secure Transactions</span>
-                  </div>
-                </div>
+          <div className="flex flex-col items-center justify-between gap-12">
+        <div className="w-full lg:w-1/2 order-2 lg:order-1 animate-slide-up">
+          <div className="max-w-2xl">
+            <h2 className="text-3xl sm:text-4xl font-bold mb-6 leading-tight">
+          Unlock The Power of
+          Fast and
+          <span className="text-[#6B1B9C]"> Secure</span> Crypto Conversion
+            </h2>
+            <p className="text-lg text-gray-600 mb-8 text-center">
+          Exchange cryptocurrencies for local currencies with just a few clicks. with unbeatable rates, lightning speed, and zero stress.
+            </p>
+
+            <div className="mb-8">
+          <div className="flex flex-wrap gap-3 mb-4">
+            <span className="text-sm font-medium text-gray-700">Supported cryptocurrencies:</span>
+            {supportedCryptos.map(crypto => (
+              <span
+            key={crypto.id}
+            className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-medium text-white ${crypto.color}`}
+              >
+            {crypto.name}
+              </span>
+            ))}
+          </div>
+
+          <div className="bg-white/50 backdrop-blur-sm rounded-lg p-4 border border-gray-200/50 shadow-sm">
+            <div className="flex items-start space-x-3">
+              <RefreshCw size={20} className="text-[#F56BF7] mt-0.5 flex-shrink-0" />
+              <div>
+            <h4 className="font-medium text-gray-900 mb-1">Real-time rates</h4>
+            <p className="text-sm text-gray-600">
+              Our exchange rates are updated every minute to ensure you always get the current market value.
+            </p>
               </div>
             </div>
-            
-           
+          </div>
+            </div>
+
+            <div className="flex flex-wrap gap-4 items-center">
+          <div className="inline-flex items-center px-4 py-2 rounded-lg bg-white/70 backdrop-blur-md border border-gray-200/50 shadow-sm">
+            <Lock size={16} className="text-[#F56BF7] mr-2" />
+            <span className="text-sm font-medium text-gray-700">Secure Transactions</span>
+          </div>
+            </div>
+          </div>
+        </div>
           </div>
         </div>
       </section>

@@ -25,7 +25,7 @@ const FeaturePill: React.FC<FeaturePillProps> = ({ icon, text, className }) => (
 
 const Hero = () => {
   return (
-    <section className="relative pt-24 pb-16 mt-4  overflow-hidden">
+    <section className="relative pt-24  mt-4  overflow-hidden">
       {/* Background gradient */}
       <div className="absolute inset-0 bg-gradient-to-br from-white via-blue-50 to-brand-light opacity-80 -z-10"></div>
       
@@ -92,9 +92,12 @@ const Hero = () => {
           </a>
         </div>
         <div className="relative flex justify-center mt-[-20px]">
-          <img src={Site} alt=" hero img" className="item-center" />
+          <img
+            src={Site}
+            alt="hero img"
+            className="mx-auto animate-fade-in animation-delay-500 w-[900px]"
+          />
           {/* Blur effect at the bottom */}
-          
         </div>
       </div>
         </div>
