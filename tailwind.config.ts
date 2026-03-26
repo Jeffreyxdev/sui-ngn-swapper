@@ -59,10 +59,10 @@ export default {
 					dark: '#4089be',
 				},
 				brand: {
-					primary: '#4169E1',
-					secondary: '#6fbcf0',
-					accent: '#3B82F6',
-					light: '#EBF5FF',
+					primary: '#6F75FF', // Mangopay Purple
+					secondary: '#0E101A', // Mangopay Navy
+					accent: '#6F75FF',
+					light: '#F0F1F5', // Mangopay Light Gray-Blue
 				},
 			},
 			borderRadius: {
@@ -121,7 +121,8 @@ export default {
 			
 			fontFamily: {
 				'sans': ['Inter', 'system-ui', 'sans-serif'],
-				'display': ['Montserrat', 'system-ui', 'sans-serif'],
+				'display': ['Inter', 'system-ui', 'sans-serif'],
+				'mono': ['JetBrains Mono', 'monospace'],
 			},
 			boxShadow: {
 				'glass': '0 4px 30px rgba(0, 0, 0, 0.1)',

@@ -26,14 +26,14 @@ const Navbar = () => {
 
   return (
     <header 
-      className="fixed top-4 left-1/2 transform -translate-x-1/2 z-50 w-11/12 max-w-7xl mx-auto transition-all duration-300"
+      className="fixed top-4 left-1/2 transform -translate-x-1/2 z-50 w-10/12 max-w-7xl mx-auto transition-all duration-300"
     >
-      <div className="bg-gradient-to-r from-[#F56BF7] to-[#661F5D] rounded-full shadow-lg px-6 py-3 flex items-center justify-between">
+      <div className="bg-brand-secondary/90 backdrop-blur-md rounded-full border border-white/10 shadow-glass px-6 py-3 flex items-center justify-between">
         <a href="/" className="flex items-center space-x-2 animate-fade-in">
           <div className="w-8 h-8 flex items-center justify-center">
             <img src={Logo} alt="suiver logo" className="h-full w-auto" />
           </div>
-          <h1 className="text-xl font-bold text-white" style={{ fontFamily: 'Montserrat, sans-serif', fontWeight: 700 }}>
+          <h1 className="text-xl font-display font-bold text-white tracking-tight">
             SUIVER
           </h1>
         </a>
@@ -60,7 +60,7 @@ const Navbar = () => {
 
         <div className="flex items-center space-x-4 animate-fade-in">
           <Button 
-            className="hidden md:flex bg-black text-white hover:bg-gray-900 transition-all duration-300 rounded-full px-6 py-2"
+            className="hidden md:flex bg-brand-primary text-white hover:bg-brand-primary/90 transition-all duration-300 rounded-full px-6 py-2 shadow-sm font-mono text-xs"
           >
             <Link to={'/whitepaper'}>Docs</Link>
           </Button>

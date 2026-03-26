@@ -7,6 +7,30 @@ import Logo from '@/assets/white.png'
 import ParticlesBackground from "@/components/ParticlesBackground";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Award, RefreshCw, Clock, Users, ExternalLink, Lock } from "lucide-react";
+import { motion, useScroll, useTransform } from 'framer-motion';
+import { ScrollReveal } from '@/components/ScrollReveal';
+
+const FlowLine = ({ className }: { className?: string }) => (
+  <div className={className}>
+    <svg width="100%" height="100" viewBox="0 0 1200 100" fill="none" xmlns="http://www.w3.org/2000/svg" className="opacity-20">
+      <motion.path
+        d="M0 50 Q 300 0, 600 50 T 1200 50"
+        stroke="url(#gradient-flow)"
+        strokeWidth="2"
+        initial={{ pathLength: 0, opacity: 0 }}
+        whileInView={{ pathLength: 1, opacity: 1 }}
+        viewport={{ once: true }}
+        transition={{ duration: 2, ease: "easeInOut" }}
+      />
+      <defs>
+        <linearGradient id="gradient-flow" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#6F75FF" />
+          <stop offset="1" stopColor="#0E101A" />
+        </linearGradient>
+      </defs>
+    </svg>
+  </div>
+);
 
 const Index = () => {
   const supportedCryptos = [
@@ -43,33 +67,28 @@ const Index = () => {
         <div className="relative z-10"></div>
         <div className="container mx-auto px-4 sm:px-6">
           <div className="flex flex-col items-center justify-between gap-12">
-        <div className="w-full lg:w-1/2 order-2 lg:order-1 animate-slide-up">
-          <div className="max-w-2xl">
-            <h2 className="text-3xl sm:text-4xl font-bold mb-6 leading-tight">
-          Unlock The Power of
-          Fast and
-          <span className="text-[#6B1B9C]"> Secure</span> Crypto Conversion
-            </h2>
-            <p className="text-lg text-gray-600 mb-8 text-center">
-          Exchange cryptocurrencies for local currencies with just a few clicks. with unbeatable rates, lightning speed, and zero stress.
-            </p>
+        <div className="w-full lg:w-1/2 order-2 lg:order-1">
+          <ScrollReveal variant="fade-right" duration={0.8}>
+            <div className="max-w-2xl">
+              <h2 className="text-4xl sm:text-5xl font-display font-bold mb-6 leading-tight text-brand-secondary">
+                Multi-party payment flows,
+                <br />
+                built for{" "}
+                <span className="text-orange-400">Africans</span>
+              </h2>
+              <p className="text-lg text-gray-600 mb-8 text-center sm:text-left">
+                Exchange cryptocurrencies for local currencies with just a few clicks. with unbeatable rates, lightning speed, and zero stress.
+              </p>
+            </div>
+          </ScrollReveal>
 
+          <ScrollReveal variant="fade-up" delay={0.2} duration={0.8}>
             <div className="mb-8">
-          <div className="flex flex-wrap gap-3 mb-4">
-            <span className="text-sm font-medium text-gray-700">Supported cryptocurrencies:</span>
-            {supportedCryptos.map(crypto => (
-              <span
-            key={crypto.id}
-            className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-medium text-white ${crypto.color}`}
-              >
-            {crypto.name}
-              </span>
-            ))}
-          </div>
+      
 
-          <div className="bg-white/50 backdrop-blur-sm rounded-lg p-4 border border-gray-200/50 shadow-sm">
-            <div className="flex items-start space-x-3">
-              <RefreshCw size={20} className="text-[#F56BF7] mt-0.5 flex-shrink-0" />
+          <div className="bg-white/60 backdrop-blur-md rounded-3xl p-6 border border-white/40 shadow-glass">
+            <div className="flex items-start space-x-4">
+              <RefreshCw size={24} className="text-brand-primary mt-1 flex-shrink-0" />
               <div>
             <h4 className="font-medium text-gray-900 mb-1">Real-time rates</h4>
             <p className="text-sm text-gray-600">
@@ -81,12 +100,12 @@ const Index = () => {
             </div>
 
             <div className="flex flex-wrap gap-4 items-center">
-          <div className="inline-flex items-center px-4 py-2 rounded-lg bg-white/70 backdrop-blur-md border border-gray-200/50 shadow-sm">
-            <Lock size={16} className="text-[#F56BF7] mr-2" />
-            <span className="text-sm font-medium text-gray-700">Secure Transactions</span>
-          </div>
+              <div className="inline-flex items-center px-4 py-2 rounded-lg bg-white/70 backdrop-blur-md border border-gray-200/50 shadow-sm transition-all hover:shadow-md">
+                <Lock size={16} className="text-brand-primary mr-2" />
+                <span className="text-sm font-medium text-gray-700">Secure Transactions</span>
+              </div>
             </div>
-          </div>
+          </ScrollReveal>
         </div>
           </div>
         </div>
@@ -94,108 +113,78 @@ const Index = () => {
       
       {/* Features Section */}
       
-      <section id="benefits" className="py-16   bg-gray-50/80
-      backdrop-blur-lg relative">
+      <FlowLine className="my-8" />
+      
+      <section id="benefits" className="py-24 bg-gray-50/50 backdrop-blur-lg relative">
         <div className="container mx-auto px-4 sm:px-6">
-          <div className="text-center max-w-3xl mx-auto mb-12"><div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <img 
-          src={Logo} 
-          alt="suiver logo" 
-          className="absolute right-0 top-1/2 transform -translate-y-1/2 opacity-5 w-[800px]"
-        />
-      </div>
-            <h2 className="text-3xl sm:text-4xl font-bold mb-4">Experience Suiver</h2>
+          <ScrollReveal variant="fade-up" className="text-center max-w-3xl mx-auto mb-16">
+            <h2 className="text-3xl sm:text-4xl font-display font-bold mb-4 text-brand-secondary">Experience Suiver</h2>
             <p className="text-xl text-gray-600">
               Everything you need to manage your crypto and payments in one place
             </p>
-             
-          </div>
+          </ScrollReveal>
           
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-5xl mx-auto">
-            {/* Feature Items */}
-            <div className="flex flex-col items-center text-center p-6 rounded-xl bg-white/30 backdrop-blur-sm hover:bg-white/40 transition-all duration-300">
-              <div className="w-16 h-16 rounded-full bg-purple-100 flex items-center justify-center mb-4">
-                <RefreshCw className="w-8 h-8 text-[#F56BF7]" />
-              </div>
-              <h3 className="font-semibold mb-2">Instant Swaps</h3>
-              <p className="text-sm text-gray-600">Easy and quick deposits via multiple crypto</p>
-            </div>
-      
-            <div className="flex flex-col items-center text-center p-6 rounded-xl bg-white/30 backdrop-blur-sm hover:bg-white/40 transition-all duration-300">
-              <div className="w-16 h-16 rounded-full bg-purple-100 flex items-center justify-center mb-4">
-                <Users className="w-8 h-8 text-[#F56BF7]" />
-              </div>
-              <h3 className="font-semibold mb-2">User Friendly</h3>
-              <p className="text-sm text-gray-600">Simple and intuitive interface</p>
-            </div>
-      
-            <div className="flex flex-col items-center text-center p-6 rounded-xl bg-white/30 backdrop-blur-sm hover:bg-white/40 transition-all duration-300">
-              <div className="w-16 h-16 rounded-full bg-purple-100 flex items-center justify-center mb-4">
-                <Lock className="w-8 h-8 text-[#F56BF7]" />
-              </div>
-              <h3 className="font-semibold mb-2">Secure Platform</h3>
-              <p className="text-sm text-gray-600">Advanced security measures</p>
-            </div>
-      
-            <div className="flex flex-col items-center text-center p-6 rounded-xl bg-white/30 backdrop-blur-sm hover:bg-white/40 transition-all duration-300">
-              <div className="w-16 h-16 rounded-full bg-purple-100 flex items-center justify-center mb-4">
-                <Clock className="w-8 h-8 text-[#F56BF7]" />
-              </div>
-              <h3 className="font-semibold mb-2">24/7 Support</h3>
-              <p className="text-sm text-gray-600">Round-the-clock customer support</p>
-            </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto px-4">
+            {[
+              { icon: <RefreshCw />, title: "Instant Swaps", desc: "Seamlessly bridge assets between Sui and local NGN rails with sub-second finality." },
+              { icon: <Users />, title: "Developer-First", desc: "Integrated APIs and SDKs built for modern on-chain applications and marketplaces." },
+              { icon: <Lock />, title: "Enterprise Grade", desc: "Robust security protocols and compliance frameworks built for scaling high-growth platforms." },
+              { icon: <Clock />, title: "24/7 Liquidity", desc: "Global liquidity pools ensuring your transactions always execute at the best possible price." }
+            ].map((feature, i) => (
+              <ScrollReveal key={i} variant="fade-up" delay={i * 0.1}>
+                <motion.div 
+                  whileHover={{ y: -8, scale: 1.02 }}
+                  className="h-full flex flex-col items-start p-8 rounded-3xl bg-white/70 backdrop-blur-md border border-white/40 shadow-sm hover:shadow-glass-lg transition-all duration-500 group"
+                >
+                  <div className="w-12 h-12 rounded-2xl bg-brand-primary/10 flex items-center justify-center mb-6 group-hover:bg-brand-primary group-hover:text-white transition-colors duration-300">
+                    {React.cloneElement(feature.icon as React.ReactElement, { className: "w-6 h-6 text-brand-primary group-hover:text-white" })}
+                  </div>
+                  <h3 className="font-display font-bold text-xl mb-3 text-brand-secondary">{feature.title}</h3>
+                  <p className="text-sm text-gray-600 leading-relaxed">{feature.desc}</p>
+                </motion.div>
+              </ScrollReveal>
+            ))}
+          </div>
       
             {/* Second Row */}
-            <div className="flex flex-col items-center text-center p-6 rounded-xl bg-white/30 backdrop-blur-sm hover:bg-white/40 transition-all duration-300">
-              <div className="w-16 h-16 rounded-full bg-purple-100 flex items-center justify-center mb-4">
-                <ArrowRight className="w-8 h-8 text-[#F56BF7]" />
-              </div>
-              <h3 className="font-semibold mb-2">Direct Deposits</h3>
-              <p className="text-sm text-gray-600">Instant bank transfers</p>
-            </div>
-      
-            <div className="flex flex-col items-center text-center p-6 rounded-xl bg-white/30 backdrop-blur-sm hover:bg-white/40 transition-all duration-300">
-              <div className="w-16 h-16 rounded-full bg-purple-100 flex items-center justify-center mb-4">
-                <ExternalLink className="w-8 h-8 text-[#F56BF7]" />
-              </div>
-              <h3 className="font-semibold mb-2">Bill Payments</h3>
-              <p className="text-sm text-gray-600">Pay utilities and subscriptions</p>
-            </div>
-      
-            <div className="flex flex-col items-center text-center p-6 rounded-xl bg-white/30 backdrop-blur-sm hover:bg-white/40 transition-all duration-300">
-              <div className="w-16 h-16 rounded-full bg-purple-100 flex items-center justify-center mb-4">
-                <Award className="w-8 h-8 text-[#F56BF7]" />
-              </div>
-              <h3 className="font-semibold mb-2">Best Rates</h3>
-              <p className="text-sm text-gray-600">Competitive exchange rates</p>
-            </div>
-      
-            <div className="flex flex-col items-center text-center p-6 rounded-xl bg-white/30 backdrop-blur-sm hover:bg-white/40 transition-all duration-300">
-              <div className="w-16 h-16 rounded-full bg-purple-100 flex items-center justify-center mb-4">
-                <Users className="w-8 h-8 text-[#F56BF7]" />
-              </div>
-              <h3 className="font-semibold mb-2">Community</h3>
-              <p className="text-sm text-gray-600">Join our growing community</p>
-            </div>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-5xl mx-auto mt-16 px-4">
+            {[
+              { icon: <ArrowRight />, title: "Direct Deposits", desc: "Instant bank transfers" },
+              { icon: <ExternalLink />, title: "Bill Payments", desc: "Pay utilities and subscriptions" },
+              { icon: <Award />, title: "Best Rates", desc: "Competitive exchange rates" },
+              { icon: <Users />, title: "Community", desc: "Join our growing community" }
+            ].map((subFeature, i) => (
+              <ScrollReveal key={i} variant="zoom-in" delay={0.4 + (i * 0.1)}>
+                <div className="flex flex-col items-center text-center p-6 rounded-2xl bg-white/30 backdrop-blur-sm border border-white/10 hover:bg-white/50 transition-all duration-300">
+                  <div className="w-16 h-16 rounded-full bg-brand-primary/10 flex items-center justify-center mb-4">
+                    {React.cloneElement(subFeature.icon as React.ReactElement, { className: "w-8 h-8 text-brand-primary" })}
+                  </div>
+                  <h3 className="font-semibold text-brand-secondary mb-2">{subFeature.title}</h3>
+                  <p className="text-sm text-gray-600">{subFeature.desc}</p>
+                </div>
+              </ScrollReveal>
+            ))}
           </div>
         </div>
       </section>
+
+      <FlowLine className="my-8 rotate-180" />
       
    
 
 {/* FAQ Section */}
-<section id="faq" className="py-16 bg-white/80 backdrop-blur-sm">
+<section id="faq" className="py-24 bg-white/80 backdrop-blur-sm">
   <div className="container mx-auto px-4 sm:px-6">
-    <div className="text-center max-w-3xl mx-auto mb-12">
-      <h2 className="text-3xl sm:text-4xl font-bold mb-4">
+    <ScrollReveal variant="fade-up" className="text-center max-w-3xl mx-auto mb-16">
+      <h2 className="text-3xl sm:text-4xl font-display font-bold mb-4 text-brand-secondary">
         Frequently Asked Questions
       </h2>
       <p className="text-xl text-gray-600">
         Find answers to common questions about Suiver
       </p>
-    </div>
+    </ScrollReveal>
 
-    <div className="max-w-3xl mx-auto p-3">
+    <ScrollReveal variant="fade-up" delay={0.2} className="max-w-3xl mx-auto p-3">
       <FaqItem
         question="What is Suiver?"
         answer="Suiver is a fintech platform that makes crypto as easy as cash. You can instantly swap your crypto to local currency, pay bills, buy airtime, and send money to family& friends all in one simple app."
@@ -245,7 +234,7 @@ const Index = () => {
         question="Who is behind Suiver?"
         answer="Suiver is founded by Jeffrey Agabaenwere, a blockchain builder and fintech innovator, backed by a team of developers and advisors passionate about making crypto usable for everyone."
       />
-    </div>
+    </ScrollReveal>
   </div>
 </section>
 
@@ -284,21 +273,19 @@ const Index = () => {
             
             <div className="flex flex-wrap gap-8">
               <div>
-                <h4 className="font-semibold text-gray-900 mb-3">Quick Links</h4>
+                <h4 className="font-semibold text-brand-secondary mb-3">Quick Links</h4>
                 <ul className="space-y-2">
-                  <li><a href="/" className="text-gray-600 
-                  hover:text-[#F56BF7] text-sm">Home</a></li>
-              
-                  <li><a href="#about" className="text-gray-600 hover:text-[#F56BF7] text-sm">About</a></li>
-                  <li><a href="#faq" className="text-gray-600 hover:text-[#F56BF7] text-sm">FAQ</a></li>
-                  <li><a href="/whitepaper" className="text-gray-600 hover:text-[#F56BF7] text-sm">whitepaper</a></li>
+                  <li><a href="/" className="text-gray-600 hover:text-brand-primary text-sm transition-colors">Home</a></li>
+                  <li><a href="#about" className="text-gray-600 hover:text-brand-primary text-sm transition-colors">About</a></li>
+                  <li><a href="#faq" className="text-gray-600 hover:text-brand-primary text-sm transition-colors">FAQ</a></li>
+                  <li><a href="/whitepaper" className="text-gray-600 hover:text-brand-primary text-sm transition-colors">Whitepaper</a></li>
                 </ul>
               </div>
               
               <div>
-                <h4 className="font-semibold text-gray-900 mb-3">Contact</h4>
+                <h4 className="font-semibold text-brand-secondary mb-3">Contact</h4>
                 <ul className="space-y-2">
-                  <li><a href="mailto:support@suifi.ng" className="text-gray-600 hover:text-brand-primary text-sm">support@suifi.ng</a></li>
+                  <li><a href="mailto:support@suifi.ng" className="text-gray-600 hover:text-brand-primary text-sm transition-colors">support@suifi.ng</a></li>
                   <li><span className="text-gray-600 text-sm">Port Harcourt, Nigeria</span></li>
                 </ul>
               </div>
@@ -311,21 +298,21 @@ const Index = () => {
             </p>
             
             <div className="flex space-x-6">
-              <a href="https://x.com/suiver_africa" className="text-[#F56BF7] hover:text-brand-primary">
+              <a href="https://x.com/suiver_africa" className="text-brand-primary hover:text-brand-primary/80 transition-colors">
                 <span className="sr-only">Twitter</span>
                 <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.713v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84" />
                 </svg>
               </a>
               
-              <a href="https://t.me/SuiverApp" className="text-[#F56BF7] hover:text-brand-primary">
+              <a href="https://t.me/SuiverApp" className="text-brand-primary hover:text-brand-primary/80 transition-colors">
                 <span className="sr-only">Telegram</span>
                 <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.446 1.394c-.14.18-.357.223-.548.223l.18-2.935 5.35-4.827c.235-.21-.051-.329-.355-.119l-6.604 4.151-2.849-.92c-.62-.176-.64-.62.132-.912l11.13-4.27c.52-.19 1.01.124.8.736z" />
                 </svg>
               </a>
               
-              <a href="#" className="text-[#F56BF7] hover:text-brand-primary">
+              <a href="#" className="text-brand-primary hover:text-brand-primary/80 transition-colors">
                 <span className="sr-only">Discord</span>
                 <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M20.317 4.492c-1.53-.69-3.17-1.2-4.885-1.49a.075.075 0 0 0-.079.036c-.21.39-.444.879-.608 1.27-1.844-.28-3.68-.28-5.487 0-.165-.393-.404-.882-.612-1.27a.077.077 0 0 0-.079-.036c-1.714.29-3.354.8-4.885 1.49a.07.07 0 0 0-.032.027C.533 9.093-.32 13.555.099 17.961a.08.08 0 0 0 .031.055c1.998 1.483 3.949 2.386 5.85 2.984a.078.078 0 0 0 .084-.026c.462-.636.874-1.306 1.226-2.01a.074.074 0 0 0-.042-.106c-.636-.247-1.246-.55-1.828-.892a.077.077 0 0 1-.009-.125c.123-.095.246-.193.364-.292a.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.118.099.24.198.366.292a.077.077 0 0 1-.006.127c-.583.342-1.193.645-1.83.892a.074.074 0 0 0-.041.106c.36.71.772 1.375 1.225 2.01a.078.078 0 0 0 .084.026c1.9-.59 3.85-1.492 5.852-2.984a.08.08 0 0 0 .032-.055c.5-5.177-.838-9.674-3.549-13.442a.06.06 0 0 0-.031-.027zM8.02 15.278c-1.182 0-2.157-1.069-2.157-2.38 0-1.312.956-2.38 2.157-2.38 1.21 0 2.176 1.077 2.157 2.38 0 1.312-.956 2.38-2.157 2.38zm7.975 0c-1.183 0-2.157-1.069-2.157-2.38 0-1.312.955-2.38 2.157-2.38 1.21 0 2.176 1.077 2.157 2.38 0 1.312-.946 2.38-2.157 2.38z" />
